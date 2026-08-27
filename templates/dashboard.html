@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome to Dashboard</h2>
+<form method="POST" enctype="multipart/form-data" id="fingerprintForm">
+    <input type="file" name="fingerprint" id="fingerprintInput" accept=".jpg,.jpeg,.png" required><br>
+    <img id="fingerprintPreview" style="max-width:150px; display:none; margin-top:10px;">
+    <button type="submit">Predict Blood Group</button>
+</form>
+<a href="{{ url_for('logout') }}">Logout</a>
+{% endblock %}

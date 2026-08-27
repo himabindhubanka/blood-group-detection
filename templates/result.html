@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Predicted Blood Group</h2>
+<div class="result-card">
+    <p><strong>Result:</strong> {{ result }}</p>
+    <img src="{{ url_for('static', filename='uploads/' + image) }}" alt="Fingerprint Image" width="200">
+</div>
+<br>
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a><br>
+<a href="{{ url_for('download_report') }}" class="btn btn-primary">Download Report (PDF)</a>
+{% endblock %}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Admin Dashboard - All Predictions</h2>
+	<h3>Most Commonly Predicted Blood Groups</h3>
+	<ul>
+    {% for group, count in stats.items() %}
+        <li><strong>{{ group }}</strong>: {{ count }} predictions</li>
+    {% endfor %}
+	</ul>
+	<canvas id="bloodGroupChart" width="400" height="400"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const labels = {{ stats.keys()|list|tojson }};
+    const values = {{ stats.values()|list|tojson }};
+
+    new Chart(document.getElementById("bloodGroupChart"), {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Predicted Blood Groups",
+                data: values,
+                backgroundColor: [
+                    "#f44336", "#9c27b0", "#2196f3", "#4caf50",
+                    "#ff9800", "#ff5722", "#607d8b", "#795548"
+                ]
+            }]
+        }
+    });
+</script>
+
+
+        <table>
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Image</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prediction in predictions %}
+                <tr>
+                    <td>{{ prediction.user_id }}</td>
+                    <td><img src="{{ url_for('static', filename='uploads/' + prediction.filename) }}" width="80"></td>
+                    <td>{{ prediction.result }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="/logout">Logout</a>
+    </div>
+</body>
+</html>
